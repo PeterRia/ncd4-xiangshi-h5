@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>香饰｜室内香氛艺术馆</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&family=Great+Vibes&display=swap"
+  rel="stylesheet"
+/>
+
+<style>
+  :root {
+    --ink: #030303;
+    --paper: #ffffff;
+    --parchment: #f4ecdc;
+    --mist: rgba(255,255,255,0.72);
+    --line: rgba(0,0,0,0.14);
+    --muted: rgba(0,0,0,0.62);
+    --soft-black: rgba(0,0,0,0.82);
+    --font-display: "Instrument Serif", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+    --font-body: "Manrope", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #000; color: var(--ink); }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; }
+  button { cursor: pointer; border: 0; }
+  .serif { font-family: var(--font-display); }
+  .italic { font-style: italic; }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 600vh;
+    background: #000;
+  }
+  .sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    color: #fff;
+  }
+  #bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .video-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255,255,255,0.16), transparent 28%),
+      linear-gradient(180deg, rgba(0,0,0,0.48), rgba(0,0,0,0.18) 34%, rgba(0,0,0,0.62));
+    pointer-events: none;
+  }
+  .hero-logo {
+    position: absolute;
+    z-index: 10;
+    top: 112px;
+    left: 84px;
+    color: #fff;
+    user-select: none;
+    text-shadow: 0 12px 38px rgba(0,0,0,0.38);
+  }
+  .hero-logo .mark {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: clamp(58px, 7vw, 116px);
+    line-height: 0.82;
+    letter-spacing: 0.02em;
+  }
+  .hero-logo .mark::after {
+    content: "香饰";
+    position: absolute;
+    inset: 0;
+    transform: translate(0.08em, 0.08em);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+    z-index: -1;
+  }
+  .hero-logo .sub {
+    margin-top: 18px;
+    font-size: 12px;
+    letter-spacing: 0.44em;
+    text-transform: uppercase;
+  }
+  .scroll-hint {
+    position: absolute;
+    z-index: 10;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    user-select: none;
+    pointer-events: none;
+  }
+  .scroll-hint .well { position: relative; width: 20px; height: 34px; overflow: hidden; }
+  @keyframes scrollArrow {
+    0% { transform: translateY(-6px); opacity: 0; }
+    40% { opacity: 1; }
+    100% { transform: translateY(10px); opacity: 0; }
+  }
+  .scroll-arrow { position: absolute; inset: 0; animation: scrollArrow 1.6s ease-in-out infinite; }
+
+  .reveal {
+    position: absolute;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    width: 150vw;
+    height: 150vh;
+    left: -25vw;
+    top: -25vh;
+    transform: rotate(-15deg);
+    clip-path: ellipse(0% 0% at 50% 50%);
+    will-change: clip-path;
+  }
+  .reveal-white { position: absolute; inset: 0; background: #fff; }
+  .reveal-inner {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    transform: rotate(15deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .orbit-frame {
+    position: relative;
+    width: 90vw;
+    max-width: 1200px;
+    aspect-ratio: 1 / 1;
+  }
+  .orbit-rotation {
+    position: absolute;
+    inset: 0;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  .orbit-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    will-change: transform;
+    user-select: none;
+  }
+  .orbit-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.08);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.18);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+  }
+  .orbit-item img:hover { transform: scale(1.08); filter: contrast(1.03); }
+  .orbit-label {
+    position: absolute;
+    left: 112%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(380px, 92vw);
+    color: #000;
+    pointer-events: none;
+  }
+  .orbit-label .lt {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.4vw, 46px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  .orbit-label .ld {
+    font-size: clamp(13px, 1vw, 15px);
+    line-height: 1.65;
+    color: rgba(0,0,0,0.72);
+    max-width: 28ch;
+  }
+  .overlays { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+  .overlay-fade { will-change: opacity, filter, transform; }
+  .center-brand {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    pointer-events: none;
+  }
+  .center-brand .stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #000;
+    white-space: nowrap;
+  }
+  .center-brand .brand-art {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 8vw, 132px);
+    line-height: 0.86;
+    letter-spacing: 0.02em;
+  }
+  .center-brand .tagline {
+    margin-top: 14px;
+    font-size: clamp(14px, 1.5vw, 20px);
+    letter-spacing: 0.48em;
+  }
+  .info-tr {
+    position: absolute;
+    top: 128px;
+    right: 184px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    color: #000;
+    pointer-events: auto;
+  }
+  .info-tr .num,
+  .info-bl .num {
+    font-family: var(--font-display);
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .info-tr .lbl,
+  .info-bl .lbl {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    line-height: 1.35;
+  }
+  .info-bl {
+    position: absolute;
+    bottom: 64px;
+    left: 64px;
+    color: #000;
+    pointer-events: auto;
+  }
+  .cta-br {
+    position: absolute;
+    bottom: 64px;
+    right: 10vw;
+    z-index: 10;
+    pointer-events: auto;
+  }
+  .cta-br p {
+    width: 260px;
+    margin: 0 0 24px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    line-height: 1.35;
+    color: #000;
+  }
+  .cta-row { display: flex; align-items: center; }
+  .btn-pill {
+    background: #000;
+    color: #fff;
+    border-radius: 40px;
+    padding: 14px 32px;
+    letter-spacing: 0.16em;
+    font-family: var(--font-display);
+    font-size: 15px;
+    transition: background 0.2s;
+  }
+  .btn-pill:hover { background: rgba(0,0,0,0.9); }
+  .btn-circle {
+    background: #000;
+    color: #fff;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    margin-left: -8px;
+    transition: background 0.2s;
+  }
+  .btn-circle:hover { background: rgba(0,0,0,0.9); }
+  .hero-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    pointer-events: none;
+    color: #fff;
+    will-change: opacity;
+  }
+  .brand-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+    pointer-events: auto;
+    text-shadow: 0 8px 26px rgba(0,0,0,0.38);
+  }
+  .crest {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 25px;
+  }
+  .brand-link .name {
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.42em;
+  }
+  .nav-menu {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 8px 10px 8px 26px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.34);
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(16px);
+  }
+  .nav-menu a {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: rgba(255,255,255,0.88);
+  }
+  .shop-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: #000;
+    border-radius: 100px;
+    padding: 8px 8px 8px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+  }
+  .shop-pill .arrowcap {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.1);
+  }
+
+  .section {
+    position: relative;
+    background: #fff;
+    color: #000;
+    overflow: hidden;
+  }
+  .wrap {
+    width: min(1480px, calc(100% - 64px));
+    margin: 0 auto;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    color: rgba(0,0,0,0.56);
+  }
+  .display-title {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8.6vw, 152px);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .lead {
+    font-size: clamp(17px, 1.45vw, 22px);
+    line-height: 1.8;
+    color: rgba(0,0,0,0.72);
+    max-width: 42rem;
+    text-wrap: pretty;
+  }
+  .manifesto {
+    min-height: 108vh;
+    display: flex;
+    align-items: center;
+    padding: 96px 0;
+  }
+  .manifesto-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+    gap: clamp(42px, 7vw, 110px);
+    align-items: center;
+  }
+  .art-word {
+    position: relative;
+    display: inline-block;
+    margin: 18px 0 28px;
+    font-family: var(--font-display);
+    font-size: clamp(92px, 14vw, 220px);
+    line-height: 0.78;
+    letter-spacing: 0.02em;
+  }
+  .art-word::before {
+    content: "香饰";
+    position: absolute;
+    inset: 0;
+    transform: translate(0.05em, 0.08em);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,0,0,0.18);
+    z-index: -1;
+  }
+  .manifesto-figure {
+    position: relative;
+    min-height: 640px;
+    border-radius: 999px 999px 12px 12px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #0a0a0a;
+  }
+  .manifesto-figure img {
+    width: 100%;
+    height: 100%;
+    min-height: 640px;
+    object-fit: cover;
+    filter: saturate(0.92) contrast(1.04);
+  }
+  .figure-note {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+  }
+  .scent-index {
+    padding: 110px 0 130px;
+    background:
+      linear-gradient(180deg, #fff 0%, #f7f7f4 100%);
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 54px;
+  }
+  .scent-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .scent-card {
+    min-height: 260px;
+    padding: 28px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.58);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .scent-card:hover { background: #fff; transform: translateY(-4px); }
+  .scent-card .idx {
+    font-family: "Manrope", monospace;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: rgba(0,0,0,0.44);
+  }
+  .scent-card h3 {
+    margin: 18px 0 12px;
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3vw, 44px);
+    line-height: 1;
+    font-weight: 400;
+  }
+  .scent-card p {
+    margin: 0;
+    color: rgba(0,0,0,0.66);
+    line-height: 1.7;
+  }
+  .note-line {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(0,0,0,0.12);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: rgba(0,0,0,0.58);
+  }
+  .material-theater {
+    min-height: 112vh;
+    background: #060606;
+    color: #fff;
+    display: flex;
+    align-items: center;
+  }
+  .material-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.52;
+    filter: saturate(0.86) contrast(1.08);
+  }
+  .material-theater::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.82), rgba(0,0,0,0.44) 48%, rgba(0,0,0,0.78));
+  }
+  .material-content {
+    position: relative;
+    z-index: 1;
+    padding: 120px 0;
+  }
+  .material-content .display-title,
+  .material-content .lead,
+  .material-content .kicker { color: #fff; }
+  .material-content .lead { color: rgba(255,255,255,0.72); }
+  .material-list {
+    margin-top: 58px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .material-item {
+    min-height: 210px;
+    padding: 28px;
+    background: rgba(0,0,0,0.48);
+    backdrop-filter: blur(12px);
+  }
+  .material-item span {
+    display: block;
+    margin-bottom: 46px;
+    font-size: 12px;
+    letter-spacing: 0.26em;
+    color: rgba(255,255,255,0.55);
+  }
+  .material-item h3 {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 40px;
+  }
+  .material-item p {
+    margin: 0;
+    color: rgba(255,255,255,0.68);
+    line-height: 1.7;
+  }
+  .ritual {
+    padding: 110px 0;
+    background: #fff;
+  }
+  .ritual-shell {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: clamp(36px, 6vw, 88px);
+    align-items: start;
+  }
+  .room-tabs {
+    display: grid;
+    gap: 10px;
+    margin-top: 38px;
+  }
+  .room-tab {
+    min-height: 54px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.16);
+    text-align: left;
+    letter-spacing: 0.16em;
+    color: rgba(0,0,0,0.62);
+  }
+  .room-tab.active {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+  }
+  .ritual-panel {
+    min-height: 620px;
+    border: 1px solid rgba(0,0,0,0.14);
+    border-radius: 2px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    background:
+      radial-gradient(circle at 72% 24%, rgba(0,0,0,0.08), transparent 32%),
+      linear-gradient(135deg, #f9f9f6, #ffffff);
+    overflow: hidden;
+  }
+  .room-copy {
+    padding: clamp(34px, 5vw, 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .room-copy h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(54px, 6vw, 102px);
+    line-height: 0.92;
+    font-weight: 400;
+  }
+  .room-copy p {
+    margin: 26px 0 0;
+    max-width: 46rem;
+    font-size: 20px;
+    line-height: 1.8;
+    color: rgba(0,0,0,0.68);
+  }
+  .room-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(0,0,0,0.12);
+    margin-top: 48px;
+  }
+  .room-meta div {
+    background: rgba(255,255,255,0.74);
+    padding: 18px;
+  }
+  .room-meta span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: rgba(0,0,0,0.42);
+  }
+  .room-meta strong {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+  }
+  .room-ornament {
+    border-left: 1px solid rgba(0,0,0,0.12);
+    display: grid;
+    place-items: center;
+    padding: 28px;
+  }
+  .room-ornament .vertical {
+    writing-mode: vertical-rl;
+    font-family: var(--font-display);
+    font-size: clamp(54px, 5vw, 92px);
+    line-height: 0.92;
+    letter-spacing: 0.08em;
+  }
+  .stay {
+    position: relative;
+    min-height: 100vh;
+    background: #fff;
+    overflow: hidden;
+  }
+  .stay-bg {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 72%;
+    object-fit: cover;
+    object-position: center bottom;
+    opacity: 0.5;
+    filter: saturate(0.82) contrast(1.04);
+  }
+  .stay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.82) 48%, rgba(255,255,255,0.28));
+    pointer-events: none;
+  }
+  .stay-wrap {
+    position: relative;
+    z-index: 1;
+    width: min(1480px, calc(100% - 64px));
+    margin: 0 auto;
+    padding: 88px 0 120px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+  }
+  .stay-title .l1 {
+    font-family: var(--font-display);
+    font-size: clamp(66px, 12vw, 172px);
+    line-height: 0.9;
+  }
+  .stay-title .l2 {
+    margin-top: 8px;
+    font-size: clamp(28px, 4vw, 64px);
+    letter-spacing: 0.04em;
+  }
+  .sub-card {
+    max-width: 560px;
+    padding: 30px 0 0;
+  }
+  .sub-card p {
+    margin: 0 0 28px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: rgba(0,0,0,0.72);
+  }
+  .sub-form {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.42);
+    padding-bottom: 10px;
+  }
+  .sub-form input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #000;
+    font-size: 16px;
+  }
+  .sub-form button {
+    background: transparent;
+    color: #000;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    white-space: nowrap;
+  }
+  .form-msg {
+    min-height: 22px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: rgba(0,0,0,0.62);
+  }
+  .footer {
+    background: var(--parchment);
+    color: #000;
+  }
+  .footer-wrap {
+    width: min(1480px, calc(100% - 64px));
+    margin: 0 auto;
+    padding: 52px 0 42px;
+  }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 44px;
+    margin-bottom: 86px;
+  }
+  .footer-head {
+    margin-bottom: 20px;
+    color: rgba(0,0,0,0.55);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+  }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a,
+  .footer-news p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(0,0,0,0.74);
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(0,0,0,0.15);
+  }
+  .footer-meta,
+  .footer-social {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: rgba(0,0,0,0.56);
+  }
+  .footer-social {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: #000;
+  }
+  .blur-up {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(20px);
+    transition: opacity 1s ease, transform 1s ease, filter 1s ease;
+  }
+  .blur-up.in { opacity: 1; transform: none; filter: blur(0); }
+
+  @media (max-width: 1100px) {
+    .nav-menu a:not(.shop-pill) { display: none; }
+    .scent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .material-list { grid-template-columns: 1fr; }
+    .ritual-shell,
+    .manifesto-grid,
+    .section-head { grid-template-columns: 1fr; }
+    .ritual-panel { grid-template-columns: 1fr; }
+    .room-ornament { min-height: 220px; border-left: 0; border-top: 1px solid rgba(0,0,0,0.12); }
+    .room-ornament .vertical { writing-mode: horizontal-tb; }
+    .footer-cols { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .wrap,
+    .stay-wrap,
+    .footer-wrap { width: min(100% - 32px, 1480px); }
+    .hero-header { padding: 18px 18px; }
+    .hero-logo { left: 24px; top: 92px; }
+    .hero-logo .sub { letter-spacing: 0.3em; }
+    .nav-menu { padding-left: 14px; gap: 10px; }
+    .brand-link .name { display: none; }
+    .center-brand .tagline { letter-spacing: 0.3em; }
+    .info-tr { top: 98px; right: 24px; }
+    .info-bl { left: 24px; bottom: 34px; }
+    .cta-br { right: 24px; bottom: 92px; }
+    .cta-br p { display: none; }
+    .orbit-label { left: -18%; top: 112%; transform: none; text-align: center; }
+    .manifesto,
+    .scent-index,
+    .ritual { padding: 72px 0; }
+    .manifesto-figure,
+    .manifesto-figure img { min-height: 460px; }
+    .scent-grid { grid-template-columns: 1fr; }
+    .scent-card { min-height: 220px; }
+    .room-meta { grid-template-columns: 1fr; }
+    .sub-form { align-items: stretch; flex-direction: column; }
+    .sub-form button { align-self: flex-start; }
+    .footer-cols,
+    .footer-bottom { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="sticky">
+      <video id="bg-video" autoplay loop muted playsinline>
+        <source src="https://plugin-assets.open-design.ai/plugins/luxury-botanical/hf_20260520_114550_b72cc2b7-2267-4d9e-b19f-f3bb4b0c7084-e5c560.mp4" type="video/mp4" />
+      </video>
+      <div class="video-shade" aria-hidden="true"></div>
+
+      <div class="hero-logo" id="hero-logo">
+        <div class="mark">香饰</div>
+        <div class="sub">室内香氛艺术馆</div>
+      </div>
+
+      <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+        <div class="well">
+          <svg class="scroll-arrow" width="20" height="34" viewBox="0 0 20 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 4 V28 M3 21 L10 28 L17 21" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="reveal" id="reveal">
+        <div class="reveal-white"></div>
+        <div class="reveal-inner">
+          <div class="orbit-frame">
+            <div class="orbit-rotation" id="orbit-rotation"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlays">
+        <div class="center-brand">
+          <div class="stack overlay-fade" id="ov-center">
+            <div class="brand-art">香饰</div>
+            <div class="tagline">把气味安放成室内的光</div>
+          </div>
+        </div>
+
+        <div class="info-tr overlay-fade" id="ov-tr">
+          <span class="num">二〇二六</span>
+          <span class="lbl">室内香气<br />限定采样</span>
+        </div>
+
+        <div class="info-bl overlay-fade" id="ov-bl">
+          <span class="num">八款</span>
+          <span class="lbl">香型档案</span>
+        </div>
+
+        <div class="cta-br">
+          <p class="overlay-fade" id="ov-cta-p">花、木、海风与星光，被收束进一只安静的室内香器。</p>
+          <div class="cta-row overlay-fade" id="ov-cta-row">
+            <button class="btn-pill" type="button" data-focus-subscribe>预约试香</button>
+            <button class="btn-circle" type="button" aria-label="前往订阅" data-focus-subscribe>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <header class="hero-header" id="hero-header">
+        <a href="#top" class="brand-link" aria-label="香饰">
+          <span class="crest">香</span>
+          <span class="name">香饰</span>
+        </a>
+        <nav class="nav-menu" aria-label="主菜单">
+          <a href="#story">品牌</a>
+          <a href="#scents">香型</a>
+          <a href="#materials">材质</a>
+          <a href="#ritual">空间</a>
+          <a class="shop-pill" href="#subscribe">
+            <span>预约试香</span>
+            <span class="arrowcap" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <main>
+    <section class="section manifesto" id="story">
+      <div class="wrap manifesto-grid">
+        <div class="blur-up" data-reveal>
+          <div class="kicker">品牌叙事</div>
+          <div class="art-word">香饰</div>
+          <p class="lead">香饰不是把香味摆进房间，而是让房间拥有自己的呼吸。每一款香型都以一个室内场景为原点：清晨的白茶、雨后的竹影、深夜的檀木与海面上的月光。</p>
+        </div>
+        <figure class="manifesto-figure blur-up" data-reveal data-delay="160">
+          <img src="assets/xiangshi-changjing-sea-wood.png" alt="黑色香氛器、花材、木质与海雾构成的香饰品牌场景" />
+          <figcaption class="figure-note">
+            <span>花材</span><span>木纹</span><span>海雾</span><span>星光</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section scent-index" id="scents">
+      <div class="wrap">
+        <div class="section-head blur-up" data-reveal>
+          <div>
+            <div class="kicker">香型档案</div>
+            <h2 class="display-title">八种空间，八种安静的情绪。</h2>
+          </div>
+          <p class="lead">不写夸张的功能承诺，只保留香气在空间里真正能改变的部分：光线、温度、材质，以及人走进房间的第一秒。</p>
+        </div>
+        <div class="scent-grid">
+          <article class="scent-card blur-up" data-reveal data-delay="40">
+            <div><span class="idx">01</span><h3>晨雾白茶</h3><p>白茶、茉莉、冷杉叶。适合清晨打开窗的客厅。</p></div>
+            <div class="note-line">清透 / 微花香 / 木质尾调</div>
+          </article>
+          <article class="scent-card blur-up" data-reveal data-delay="80">
+            <div><span class="idx">02</span><h3>乌木花信</h3><p>沉香木、兰花、轻烟。像深色家具上落下的一封花信。</p></div>
+            <div class="note-line">深木 / 花瓣 / 微烟</div>
+          </article>
+          <article class="scent-card blur-up" data-reveal data-delay="120">
+            <div><span class="idx">03</span><h3>海境月桂</h3><p>海盐、月桂叶、湿石。把海风压低，只留下清凉矿物感。</p></div>
+            <div class="note-line">海盐 / 草本 / 矿物</div>
+          </article>
+          <article class="scent-card blur-up" data-reveal data-delay="160">
+            <div><span class="idx">04</span><h3>星河檀木</h3><p>檀木、银色粉尘、黑色树脂。适合夜晚独处的书房。</p></div>
+            <div class="note-line">檀香 / 树脂 / 冷光</div>
+          </article>
+          <article class="scent-card blur-up" data-reveal data-delay="200">
+            <div><span class="idx">05</span><h3>桂花琥珀</h3><p>金桂、琥珀、微甜木脂。暖而不甜，像旧纸页上的夕光。</p></div>
+            <div class="note-line">金桂 / 琥珀 / 暖木</div>
+          </article>
+          <article class="scent-card blur-up" data-reveal data-delay="240">
+            <div><span class="idx">06</span><h3>雨后竹影</h3><p>竹叶、雨水、青石。让走廊和玄关变得清晰、干净。</p></div>
+            <div class="note-line">竹叶 / 雨气 / 青石</div>
+          </article>
+          <article class="scent-card blur-up" data-reveal data-delay="280">
+            <div><span class="idx">07</span><h3>雪松玫瑰</h3><p>雪松、深红玫瑰、冷白织物。柔和，但保持锋利边界。</p></div>
+            <div class="note-line">雪松 / 玫瑰 / 织物</div>
+          </article>
+          <article class="scent-card blur-up" data-reveal data-delay="320">
+            <div><span class="idx">08</span><h3>夜兰海风</h3><p>夜兰、海风、月光金属感。适合低灯光的卧室边几。</p></div>
+            <div class="note-line">夜兰 / 海风 / 银月</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section material-theater" id="materials">
+      <img class="material-bg" src="assets/xiangshi-changjing-parchment.png" alt="香饰室内香氛在羊皮纸与木质空间中的电影感场景" />
+      <div class="wrap material-content">
+        <div class="blur-up" data-reveal>
+          <div class="kicker">材质语言</div>
+          <h2 class="display-title">香气先触到材质，再触到人。</h2>
+          <p class="lead">黑陶、磨砂玻璃、深木与浅色花材构成香饰的视觉秩序。页面只保留一个温暖的纸色落点，其余时间让黑白关系与生成影像承担情绪。</p>
+        </div>
+        <div class="material-list">
+          <div class="material-item blur-up" data-reveal data-delay="80"><span>材料一</span><h3>黑陶</h3><p>压低反光，让瓶身像一块安静的石。</p></div>
+          <div class="material-item blur-up" data-reveal data-delay="140"><span>材料二</span><h3>鲜花</h3><p>不做甜美装饰，只留下花材的湿度与边缘。</p></div>
+          <div class="material-item blur-up" data-reveal data-delay="200"><span>材料三</span><h3>海雾</h3><p>以薄雾连接木质、星光与室内空气。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ritual" id="ritual">
+      <div class="wrap ritual-shell">
+        <div class="blur-up" data-reveal>
+          <div class="kicker">空间用法</div>
+          <h2 class="display-title">把香放在房间的节奏点。</h2>
+          <div class="room-tabs" role="tablist" aria-label="空间选择">
+            <button class="room-tab active" type="button" data-room="客厅">客厅</button>
+            <button class="room-tab" type="button" data-room="卧室">卧室</button>
+            <button class="room-tab" type="button" data-room="书房">书房</button>
+            <button class="room-tab" type="button" data-room="玄关">玄关</button>
+          </div>
+        </div>
+        <div class="ritual-panel blur-up" data-reveal data-delay="160">
+          <div class="room-copy">
+            <div>
+              <h3 id="room-title">客厅的第一束光</h3>
+              <p id="room-desc">把“晨雾白茶”放在靠近自然光的位置，让白茶与茉莉先进入空间，再由木质尾调压住甜度。</p>
+            </div>
+            <div class="room-meta">
+              <div><span>建议香型</span><strong id="room-scent">晨雾白茶</strong></div>
+              <div><span>摆放位置</span><strong id="room-place">窗边边几</strong></div>
+              <div><span>扩香节奏</span><strong id="room-rhythm">三支藤条</strong></div>
+            </div>
+          </div>
+          <div class="room-ornament" aria-hidden="true">
+            <div class="vertical">闻见空间</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stay" id="subscribe">
+      <img class="stay-bg" src="assets/xiangshi-guihua-hupo.png" alt="桂花琥珀香型的暖色香氛静物" />
+      <div class="stay-wrap">
+        <div class="stay-title blur-up" data-reveal>
+          <div class="l1">留在<span class="italic">香气</span>里</div>
+          <div class="l2">接收试香邀请与新香记录</div>
+        </div>
+        <div class="sub-card blur-up" data-reveal data-delay="200">
+          <p>香饰会在每一季开放小批量试香。留下邮箱，我们只发送香型上线、空间搭配与试香名额，不发送嘈杂促销。</p>
+          <form class="sub-form" data-subscribe-form>
+            <input type="email" name="email" placeholder="邮箱地址" aria-label="邮箱地址" />
+            <button type="submit">加入香室 →</button>
+          </form>
+          <div class="form-msg" data-form-msg aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-wrap">
+      <div class="footer-cols blur-up" data-reveal>
+        <div class="footer-col">
+          <div class="footer-head">探索</div>
+          <ul>
+            <li><a href="#scents">全部香型</a></li>
+            <li><a href="#materials">瓶器材质</a></li>
+            <li><a href="#ritual">空间建议</a></li>
+            <li><a href="#subscribe">试香邀请</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-head">香室</div>
+          <ul>
+            <li><a href="#story">品牌故事</a></li>
+            <li><a href="#materials">材料档案</a></li>
+            <li><a href="#ritual">摆放手册</a></li>
+            <li><a href="#story">影像札记</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-head">联系</div>
+          <ul>
+            <li><a href="#subscribe">预约试香</a></li>
+            <li><a href="#subscribe">空间顾问</a></li>
+            <li><a href="#subscribe">合作咨询</a></li>
+            <li><a href="#subscribe">养护说明</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-news">
+          <div class="footer-head">简讯</div>
+          <p>每季两封，关于新香、房间和材料。</p>
+          <form class="sub-form" data-subscribe-form>
+            <input type="email" name="email" placeholder="邮箱地址" aria-label="邮箱地址" />
+            <button type="submit">订阅 →</button>
+          </form>
+          <div class="form-msg" data-form-msg aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="footer-bottom blur-up" data-reveal data-delay="180">
+        <div class="footer-meta">© 2026 香饰</div>
+        <div class="footer-social">
+          <a href="#subscribe">小红书</a><span>·</span><a href="#subscribe">微信</a><span>·</span><a href="#subscribe">微博</a>
+        </div>
+        <div class="footer-meta">中文 · 线上试香</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var ORBIT = [
+      { src: "assets/xiangshi-chenwu-baicha.png", title: "晨雾白茶", desc: "白茶、茉莉与冷杉叶，适合清晨的客厅光线。" },
+      { src: "assets/xiangshi-wumu-huaxin.png", title: "乌木花信", desc: "沉香木与兰花被轻烟包裹，深色但不沉闷。" },
+      { src: "assets/xiangshi-haijing-yuegui.png", title: "海境月桂", desc: "海盐、月桂叶与湿石，留下一点清凉矿物感。" },
+      { src: "assets/xiangshi-xinghe-tanmu.png", title: "星河檀木", desc: "檀木、树脂与细碎银光，给夜晚书房降噪。" },
+      { src: "assets/xiangshi-guihua-hupo.png", title: "桂花琥珀", desc: "金桂与琥珀木脂，暖而克制，不把空间变甜。" },
+      { src: "assets/xiangshi-yuhou-zhuying.png", title: "雨后竹影", desc: "竹叶、雨水与青石，适合玄关和走廊的清洁气味。" },
+      { src: "assets/xiangshi-xuesong-meigui.png", title: "雪松玫瑰", desc: "雪松压住玫瑰的柔软，让卧室保留清晰轮廓。" },
+      { src: "assets/xiangshi-yelan-haifeng.png", title: "夜兰海风", desc: "夜兰、海风与月光金属感，适合低灯光边几。" }
+    ];
+
+    var TARGET_RADIUS = 650;
+    var BASE = 800;
+    var FOCAL = 50;
+    var rotationEl = document.getElementById("orbit-rotation");
+    var items = [];
+
+    ORBIT.forEach(function (entry, i) {
+      var wrap = document.createElement("div");
+      wrap.className = "orbit-item";
+
+      var counter = document.createElement("div");
+      counter.style.width = "100%";
+      counter.style.height = "100%";
+      counter.style.position = "relative";
+
+      var img = document.createElement("img");
+      img.src = entry.src;
+      img.alt = entry.title + "香型静物";
+      img.draggable = false;
+      counter.appendChild(img);
+
+      var label = document.createElement("div");
+      label.className = "orbit-label";
+      var labelTitle = document.createElement("div");
+      labelTitle.className = "lt";
+      labelTitle.textContent = entry.title;
+      var labelDesc = document.createElement("div");
+      labelDesc.className = "ld";
+      labelDesc.textContent = entry.desc;
+      label.appendChild(labelTitle);
+      label.appendChild(labelDesc);
+      counter.appendChild(label);
+
+      wrap.appendChild(counter);
+      rotationEl.appendChild(wrap);
+      items.push({ wrap: wrap, counter: counter, label: label, offset: (i / ORBIT.length) * 100 });
+    });
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function track(p, stops, values) {
+      if (p <= stops[0]) return values[0];
+      var n = stops.length;
+      if (p >= stops[n - 1]) return values[n - 1];
+      for (var i = 0; i < n - 1; i++) {
+        if (p >= stops[i] && p <= stops[i + 1]) {
+          var t = (p - stops[i]) / (stops[i + 1] - stops[i]);
+          return lerp(values[i], values[i + 1], t);
+        }
+      }
+      return values[n - 1];
+    }
+
+    var stage = document.getElementById("stage");
+    var reveal = document.getElementById("reveal");
+    var heroLogo = document.getElementById("hero-logo");
+    var heroHeader = document.getElementById("hero-header");
+    var scrollHint = document.getElementById("scroll-hint");
+    var ovCenter = document.getElementById("ov-center");
+    var ovTr = document.getElementById("ov-tr");
+    var ovBl = document.getElementById("ov-bl");
+    var ovCtaP = document.getElementById("ov-cta-p");
+    var ovCtaRow = document.getElementById("ov-cta-row");
+    var orbitProgress = 0;
+    var prevScroll = 0;
+    var lastTime = 0;
+
+    function progressOfStage() {
+      var rect = stage.getBoundingClientRect();
+      var total = stage.offsetHeight - window.innerHeight;
+      if (total <= 0) return 0;
+      return clamp01(-rect.top / total);
+    }
+    function applyHeroChrome(p) {
+      var hint = track(p, [0, 0.03, 0.08], [1, 1, 0]);
+      scrollHint.style.opacity = hint;
+      heroLogo.style.opacity = hint;
+      heroHeader.style.opacity = hint;
+    }
+    function applyReveal(p) {
+      var r = track(p, [0, 0.08, 1], [0, 55, 55]);
+      reveal.style.clipPath = "ellipse(" + r + "% " + r + "% at 50% 50%)";
+    }
+    function applyOverlays(p) {
+      var oStops = [0.03, 0.08, 0.15, 0.22, 0.90, 0.98, 1];
+      var op = track(p, oStops, [0, 1, 1, 0, 0, 1, 1]);
+      var bl = track(p, oStops, [15, 0, 0, 15, 15, 0, 0]);
+      var ty = track(p, oStops, [20, 0, 0, 20, 20, 0, 0]);
+      ovCenter.style.opacity = op;
+      ovCenter.style.filter = "blur(" + bl + "px)";
+      [ovTr, ovBl, ovCtaP, ovCtaRow].forEach(function (el) {
+        el.style.opacity = op;
+        el.style.filter = "blur(" + bl + "px)";
+        el.style.transform = "translateY(" + ty + "px)";
+      });
+    }
+    function applyOrbit(p, advance) {
+      var stops = [0.15, 0.25, 0.85, 0.95, 1];
+      var itemSize = track(p, stops, [76, 320, 320, 76, 76]);
+      var rx = track(p, stops, [330, TARGET_RADIUS, TARGET_RADIUS, 330, 330]);
+      var ry = track(p, stops, [140, TARGET_RADIUS, TARGET_RADIUS, 140, 140]);
+      var rot = track(p, stops, [-15, 0, 0, -15, -15]);
+      var tx = track(p, stops, [0, -(TARGET_RADIUS + 200), -(TARGET_RADIUS + 200), 0, 0]);
+      var focus = track(p, stops, [0, 1, 1, 0, 0]);
+      rotationEl.style.transform = "rotate(" + rot + "deg) translateX(" + tx + "px)";
+
+      var scrollDelta = p - prevScroll;
+      prevScroll = p;
+      var frameSpeed = (p > 0.15 && p < 0.85) ? scrollDelta * 200 : advance * 2.5;
+      orbitProgress += frameSpeed;
+
+      var frameW = rotationEl.parentElement.clientWidth || BASE;
+      var scale = frameW / BASE;
+      var cx = BASE / 2;
+      var cy = BASE / 2;
+
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var pos = (((orbitProgress + it.offset) % 100) + 100) % 100;
+        var ang = (pos / 100) * Math.PI * 2;
+        var ex = cx - rx * Math.cos(ang);
+        var ey = cy + ry * Math.sin(ang);
+        var dist = Math.abs(pos - FOCAL);
+        if (dist > 50) dist = 100 - dist;
+        var targetScale = 0.4;
+        if (dist < 20) {
+          var ratio = dist / 20;
+          targetScale = 0.4 + ((Math.cos(ratio * Math.PI) + 1) / 2) * 0.6;
+        }
+        var itemScale = 1 - focus * (1 - targetScale);
+        var px = (ex - cx) * scale;
+        var py = (ey - cy) * scale;
+        var sz = itemSize * scale;
+        it.wrap.style.width = sz + "px";
+        it.wrap.style.height = sz + "px";
+        it.wrap.style.transform = "translate(-50%, -50%) translate(" + px + "px, " + py + "px) scale(" + itemScale + ")";
+        it.wrap.style.zIndex = Math.round(itemScale * 100);
+        it.counter.style.transform = "rotate(" + (-rot) + "deg)";
+        it.label.style.opacity = focus;
+      }
+    }
+    function frame(t) {
+      var advance = lastTime ? (t - lastTime) / 1000 : 0;
+      lastTime = t;
+      var p = progressOfStage();
+      applyHeroChrome(p);
+      applyReveal(p);
+      applyOverlays(p);
+      applyOrbit(p, advance);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var el = en.target;
+          var delay = parseInt(el.getAttribute("data-delay") || "0", 10);
+          setTimeout(function () { el.classList.add("in"); }, delay);
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll("[data-reveal]").forEach(function (el) { io.observe(el); });
+
+    var roomData = {
+      "客厅": { title: "客厅的第一束光", desc: "把“晨雾白茶”放在靠近自然光的位置，让白茶与茉莉先进入空间，再由木质尾调压住甜度。", scent: "晨雾白茶", place: "窗边边几", rhythm: "三支藤条" },
+      "卧室": { title: "卧室的低声海风", desc: "选择“夜兰海风”或“雪松玫瑰”，让花香停在织物表面，避免过度甜腻影响休息。", scent: "夜兰海风", place: "床头外侧", rhythm: "两支藤条" },
+      "书房": { title: "书房的黑色星河", desc: "“星河檀木”适合阅读和独处，檀木与树脂让注意力慢慢落到桌面上。", scent: "星河檀木", place: "书桌侧后", rhythm: "三支藤条" },
+      "玄关": { title: "玄关的雨后竹影", desc: "进门第一秒需要清晰而不抢戏的气味，“雨后竹影”会把外面的灰尘感轻轻切开。", scent: "雨后竹影", place: "入户柜面", rhythm: "四支藤条" }
+    };
+    var titleEl = document.getElementById("room-title");
+    var descEl = document.getElementById("room-desc");
+    var scentEl = document.getElementById("room-scent");
+    var placeEl = document.getElementById("room-place");
+    var rhythmEl = document.getElementById("room-rhythm");
+    document.querySelectorAll(".room-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".room-tab").forEach(function (item) { item.classList.remove("active"); });
+        btn.classList.add("active");
+        var data = roomData[btn.getAttribute("data-room")];
+        titleEl.textContent = data.title;
+        descEl.textContent = data.desc;
+        scentEl.textContent = data.scent;
+        placeEl.textContent = data.place;
+        rhythmEl.textContent = data.rhythm;
+      });
+    });
+
+    document.querySelectorAll("[data-subscribe-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var input = form.querySelector("input[type='email']");
+        var msg = form.parentElement.querySelector("[data-form-msg]");
+        var value = input.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          msg.textContent = "请填写一个有效邮箱。";
+          input.focus();
+          return;
+        }
+        msg.textContent = "已记录试香意向。页面原型不会真实发送邮件。";
+        input.value = "";
+      });
+    });
+
+    document.querySelectorAll("[data-focus-subscribe]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        location.hash = "subscribe";
+        setTimeout(function () {
+          var input = document.querySelector("#subscribe input[type='email']");
+          if (input) input.focus();
+        }, 120);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
